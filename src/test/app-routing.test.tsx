@@ -14,4 +14,14 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("has exactly three independent birthday pages", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(Object.keys(router.routesById).filter(id => id !== rootRouteId).sort()).toEqual(["/", "/birthday", "/memories"]);
+  });
+
+  it.each(["/", "/birthday", "/memories"])("matches %s to its own page", path => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);
+  });
 });

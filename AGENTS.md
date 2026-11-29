@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Birthday experience
+- Keep exactly three content routes in the existing TanStack router; this preserves the framework while providing independent gift, birthday, and memories pages.
+- Keep all personal content in `src/data/birthdayConfig.ts`; this makes names, messages, media, and captions replaceable in one place.
+- Load the Three.js gift lazily behind `ClientOnly`; this keeps browser rendering separate from server rendering.
+- Define visual tokens and reusable experience styles in `src/styles.css`; this keeps all three pages visually consistent.

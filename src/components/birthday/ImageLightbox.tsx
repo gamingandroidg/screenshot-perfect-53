@@ -1,0 +1,8 @@
+import * as Dialog from "@radix-ui/react-dialog";
+import { X, Camera, ChevronLeft, ChevronRight, Heart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import type { Memory } from "@/data/birthdayConfig";
+
+export function ImageLightbox({ memory, onClose, onPrevious, onNext }: { memory: Memory | null; onClose: () => void; onPrevious: () => void; onNext: () => void }) {
+  return <Dialog.Root open={Boolean(memory)} onOpenChange={open => { if (!open) onClose(); }}><Dialog.Portal><Dialog.Overlay className="lightbox-overlay" /><Dialog.Content className="lightbox-content" onKeyDown={e => { if (e.key === "ArrowLeft") onPrevious(); if (e.key === "ArrowRight") onNext(); }}><Dialog.Title className="sr-only">{memory?.caption ?? "Our memory"}</Dialog.Title><Dialog.Description className="sr-only">{memory?.note}</Dialog.Description><Dialog.Close asChild><Button variant="round" size="icon" className="lightbox-close" aria-label="Close image viewer"><X /></Button></Dialog.Close><Button variant="round" size="icon" aria-label="Previous full-screen memory" className="lightbox-previous" onClick={onPrevious}><ChevronLeft /></Button><div className="lightbox-image">{memory?.image ? <img src={memory.image} alt={memory.caption} /> : <div className={`memory-placeholder memory-color-${(memory?.id ?? 1) % 5}`}><Camera size={44} strokeWidth={1} /><span>Your photograph here</span><Heart size={20} /></div>}</div><Button variant="round" size="icon" aria-label="Next full-screen memory" className="lightbox-next" onClick={onNext}><ChevronRight /></Button><p className="lightbox-caption">{memory?.caption}</p></Dialog.Content></Dialog.Portal></Dialog.Root>;
+}
